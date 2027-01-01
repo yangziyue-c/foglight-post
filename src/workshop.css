@@ -1,0 +1,68 @@
+/* 制作可以随卡片一起保存的谜题 */
+.create{width:100%;height:37px;gap:7px;margin-top:10px;font-size:15px;color:#194962;letter-spacing:.04em}
+.create:hover{color:#962d1d}
+.create+.local-only{margin-top:2px}
+.workshop{
+  --board:min(53vw,calc(var(--vh) - 134px),694px);
+  display:grid;grid-template-areas:"board tools";align-items:center;justify-content:center;
+  grid-template-columns:var(--board) clamp(344px,30vw,404px);gap:clamp(28px,4vw,66px);
+}
+.toolbox{grid-area:tools;position:relative;padding:26px 24px 13px;outline:1px solid #98652f63;outline-offset:-8px}
+.tool-title,.edit-line,.edit-actions{display:flex;justify-content:space-between;align-items:center;gap:9px}
+.tool-title h1{font:600 26px var(--serif);letter-spacing:.08em}
+.tool-title select{padding:7px 10px;color:#16374d;min-height:35px;background:#fff3d4;border:1px solid #ae8969;border-radius:8px}
+.toolbox p{font:17px/1.54 var(--letter);margin:13px 0 15px}
+#palette{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+#palette button{flex-direction:column;padding:7px 2px 5px;gap:3px;justify-content:end;min-height:70px;font-size:12px;background:linear-gradient(#21465b,#092339);border:1px solid #173044;color:#fff3d7;border-radius:7px}
+#palette button[aria-pressed=true]{background:#366580;color:white;outline:2px solid #ad4e33;outline-offset:2px}
+#palette button:hover{filter:brightness(1.19)}
+#palette svg{width:35px;height:35px}
+#palette svg.icon{width:23px}
+.edit-line{margin:11px 0 5px}
+.edit-line button{font-size:14px;min-height:37px;gap:5px}
+.edit-line button:hover:not(:disabled),#cancel:hover{color:var(--rust)}
+#verdict{border-block:1px dashed #9b734780;min-height:47px;padding:9px 0;color:#15594e;font-weight:600;font-size:15px;display:grid;align-items:center;text-align:center}
+#verdict.invalid{color:#933a22;font-weight:500}
+.edit-actions{margin:17px 0 3px}
+.edit-actions button{flex:1;padding:0 10px;min-height:44px;gap:5px}
+.edit-actions .primary{flex:1.3}
+#cancel{font-size:14px;color:#6b5438;width:100%;min-height:39px}
+.edit-pad{display:grid;grid-template-columns:repeat(var(--count),1fr);grid-template-rows:repeat(var(--count),1fr);position:absolute;inset:0}
+.edit-pad button{border-radius:8px;min-width:0;outline-offset:-4px}
+@media(hover:hover){
+  .edit-pad button:hover{background:#d0edff18;outline:1px dashed #b4d9e099}
+}
+@media(max-width:890px){
+  .workshop{--board:min(51vw,calc(var(--vh) - 124px));grid-template-columns:var(--board) min(39vw,331px);gap:3.6vw}
+  .toolbox{padding:20px 17px 12px}
+  .toolbox p{font-size:15px}
+  #palette button{font-size:11px;min-height:57px}
+  #palette svg{width:28px;height:28px}
+  .edit-line button{font-size:13px}
+  #verdict{font-size:14px}
+}
+@media(max-width:735px),(max-width:890px) and (max-aspect-ratio:19/20){
+  .workshop{--board:min(90vw,480px);gap:20px;grid-template-columns:1fr;grid-template-areas:"board" "tools";justify-items:center}
+  .workshop .board-frame{width:var(--board)}
+  .toolbox{width:min(92vw,480px);padding:16px 17px 11px}
+  .tool-title h1{font-size:21px}
+  .tool-title select{padding:4px 8px;min-height:31px;font-size:14px}
+  .toolbox p{font-size:15px;line-height:1.32;margin:7px 0 11px}
+  #palette{gap:7px}
+  #palette button{min-height:54px;padding:3px 1px;gap:2px;font-size:11px}
+  #palette svg{width:29px;height:29px}
+  .edit-line{margin:5px 0}
+  .edit-line button{min-height:32px;font-size:14px}
+  #verdict{min-height:35px;padding:5px 0;font-size:14px}
+  .edit-actions{margin:10px 0 0}
+  .edit-actions button{min-height:39px}
+  #cancel{min-height:32px;font-size:13px}
+  .create{font-size:14px;height:31px;margin-top:5px}
+}
+@media(max-height:509px) and (orientation:landscape){
+  .workshop{--board:min(42vw,calc(var(--vh) - 82px));grid-template-columns:var(--board) min(46vw,336px);gap:4vw;grid-template-areas:"board tools";align-items:start}
+  .workshop .board-frame{position:sticky;top:12px}
+  .toolbox{padding:15px;width:100%}
+  .toolbox p{font-size:14px;margin:6px 0}
+  .tool-title h1{font-size:21px}
+}

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.webp binary
+*.mp3 binary
+*.jpg binary
+docs/index.html -text linguist-generated
+assets/title.css -text linguist-generated
